@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "indicrag-bench"
+version = "0.1.0"
+description = "End-to-end benchmark for Indian-language document RAG: OCR, chunking, retrieval, reranking, grounded generation"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kartik Shirode", email = "kartikshirode123@gmail.com" }]
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+]
+
+[project.scripts]
+indicrag = "indicrag_bench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/indicrag_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
