@@ -26,7 +26,7 @@ This maps to Sarvam AI-style work because it focuses on production Indian-langua
 - Indic support across scripts and resource levels.
 - RAG evaluation rather than toy prompting.
 - OCR-aware document understanding for real Indian documents. Sarvam ships a document-intelligence model (Sarvam Vision), so evaluating OCR-to-answer pipelines speaks directly to their product line.
-- Sarvam's current chat models are Sarvam-30B and Sarvam-105B (Sarvam-M is legacy now). Benchmarking their API against open models like Gemma 3 is a concrete interview talking point.
+- Sarvam's current chat models are Sarvam-30B and Sarvam-105B (Sarvam-M is legacy now). Benchmarking their models against open alternatives like Gemma 3, even on a small free-credit sample, is a concrete interview talking point.
 - Research discipline: baselines, metrics, ablations, failure analysis, written report.
 - Engineering discipline: config-driven runs, cached artifacts, CI smoke tests, clean repo.
 
@@ -113,7 +113,7 @@ Data sources, native-first:
 Pipeline tools:
 
 - Document parsing: PyMuPDF, pdfplumber.
-- OCR: Tesseract (classic baseline), Surya (modern open OCR with strong Indic coverage), and one VLM parser (dots.ocr or DeepSeek-OCR 2) to represent the 2026 generation. Optional hosted adapter: Sarvam Vision or a cloud OCR, budget permitting.
+- OCR: Tesseract (classic baseline), Surya (modern open OCR with strong Indic coverage), and one VLM parser (dots.ocr or DeepSeek-OCR 2, both open weights, run on Kaggle GPU) to represent the 2026 generation. Optional: Sarvam Vision on a small sample if signup credits stretch that far. No paid cloud OCR.
 - Normalization: Indic NLP Library, Unicode NFC, script-aware punctuation cleanup.
 - Retrieval: FAISS for dense, bm25s for sparse, reciprocal rank fusion for hybrid.
 - Metrics plumbing, do not hand-roll: pytrec_eval or ranx for Recall/MRR/nDCG, jiwer for CER/WER, RAGAS-style judge metrics for faithfulness with a local calibration check. Hand-rolled nDCG is a classic source of silently wrong benchmarks.
@@ -175,7 +175,7 @@ Systems:
 
 - Index build time, embedding throughput.
 - Query latency p50/p95, reranking latency, generation latency.
-- Approximate cost per 1,000 queries for API-backed configs.
+- Projected cost per 1,000 queries from published API prices, plus measured GPU-hours. Actual runs stay on free tiers and local hardware.
 
 ## Milestones
 
@@ -205,7 +205,7 @@ Week 4: OCR track
 Week 5: Reranking and generation
 
 - Add BGE-reranker-v2-m3 runs.
-- Add answer generation with required citations, local model first, Sarvam API if budget allows.
+- Add answer generation with required citations: local model first, then the free-tier hosted comparison, then the small Sarvam credit-funded sample.
 - Score faithfulness, citation precision, abstention.
 
 Week 6: Judge calibration and human mini-eval
@@ -245,6 +245,8 @@ Weeks 9-10, optional:
   - Mitigation: deterministic retrieval metrics first; judge metrics only after per-language calibration against human labels.
 - Risk: compute cost growth.
   - Mitigation: staged experiment design (~20 runs per language, not ~150), aggressive artifact caching, small models by default, API models optional.
+- Risk: free-tier rate limits or quota changes stall judge and generation runs.
+  - Mitigation: cache every API response keyed by (model, prompt hash), keep the benchmark small enough to re-run on local hardware, keep a local quantized judge as fallback, and never build a weekly milestone around an uncached API dependency.
 - Risk: licensing blocks dataset publication.
   - Mitigation: record source and license per document from day one; prefer government and CC sources.
 - Risk: the benchmark reads as a demo.
