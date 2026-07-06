@@ -1,0 +1,278 @@
+[
+  {
+    "example_id": "hi-q-001",
+    "doc_id": "hi-001",
+    "query": "ताजमहल का निर्माण किसने और किसकी याद में करवाया था?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "मुग़ल सम्राट शाहजहाँ ने अपनी पत्नी मुमताज़ महल की याद में",
+    "evidence": "इसका निर्माण १७वीं सदी में मुग़ल सम्राट शाहजहाँ ने अपनी पत्नी मुमताज़ महल की याद में करवाया था।",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "hi-q-002",
+    "doc_id": "hi-001",
+    "query": "ताजमहल युनेस्को विश्व धरोहर स्थल किस वर्ष बना?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "सन् १९८३ में",
+    "evidence": "सन् १९८३ में, ताजमहल युनेस्को विश्व धरोहर स्थल बना।",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "hi-q-003",
+    "doc_id": "hi-001",
+    "query": "ताजमहल की मीनारें बाहर की ओर हल्की झुकी हुई क्यों बनाई गई हैं?",
+    "difficulty": "hard",
+    "answerable": true,
+    "reference_answer": "ताकि गिरने की स्थिति में वे बाहर की ओर गिरें और मुख्य इमारत को क्षति न पहुँचे",
+    "evidence": "यह चारों बाहर की ओर हलकी सी झुकी हुईं हैं, जिससे कि कभी गिरने की स्थिति में, यह बाहर की ओर ही गिरें, एवं मुख्य इमारत को कोई क्षति न पहुँच सके।",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "hi-q-004",
+    "doc_id": "hi-002",
+    "query": "हिमालय शब्द का शाब्दिक अर्थ क्या है?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "बर्फ का घर",
+    "evidence": "हिमालय संस्कृत के दो शब्दों - 'हिम' तथा 'आलय' से मिल कर बना है, जिसका शब्दार्थ 'बर्फ का घर' होता है।",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "hi-q-005",
+    "doc_id": "hi-002",
+    "query": "हिमालय पर्वत कितने देशों की सीमाओं में फैला हुआ है?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "7 देशों में: पाकिस्तान, अफगानिस्तान, भारत, नेपाल, भूटान, चीन और म्यांमार",
+    "evidence": "हिमालय पर्वत 7 देशों की सीमाओं में फैला हैं। ये देश हैं- पाकिस्तान, अफगानिस्तान, भारत, नेपाल, भूटान, चीन और म्यांमार।",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "hi-q-006",
+    "doc_id": "hi-002",
+    "query": "लघु हिमालय की औसत ऊँचाई कितनी है?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "1628 मीटर से लेकर 3000 मीटर",
+    "evidence": "इसकी औसत ऊँचाई 1628 मीटर से लेकर 3000 मीटर है।",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "hi-q-007",
+    "doc_id": "hi-001",
+    "query": "ताजमहल के निर्माण में कुल कितनी लागत आई थी?",
+    "difficulty": "hard",
+    "answerable": false,
+    "passage_hint": "ताजमहल के निर्माण में लगभग २२ वर्षों का समय लगा",
+    "notes": "trap: passage gives construction duration, not cost; needs native-speaker verification"
+  },
+  {
+    "example_id": "mr-q-001",
+    "doc_id": "mr-001",
+    "query": "छत्रपती शिवाजी महाराजांचा जन्म कोठे झाला?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "पुणे जिल्ह्यातील जुन्नर शहरानजीक वसलेल्या शिवनेरी किल्ल्यावर",
+    "evidence": "पुणे जिल्ह्यातील जुन्नर शहरानजीक वसलेल्या शिवनेरी या डोंगरी किल्ल्यावर १९ फेब्रुवारी इ.स. १६३० मध्ये छत्रपती शिवाजी महाराजांचा जन्म झाला.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "mr-q-002",
+    "doc_id": "mr-001",
+    "query": "शिवाजी महाराजांचा राज्याभिषेक कोणत्या वर्षी आणि कोठे झाला?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "इ.स. १६७४ मध्ये रायगड किल्ल्यावर",
+    "evidence": "इ.स. १६७४ मध्ये रायगड किल्ल्यावर औपचारिकपणे छत्रपती म्हणून त्यांचा राज्याभिषेक करण्यात आला.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "mr-q-003",
+    "doc_id": "mr-001",
+    "query": "शिवाजी महाराजांचे नाव कोणत्या देवतेवरून ठेवण्यात आले?",
+    "difficulty": "hard",
+    "answerable": true,
+    "reference_answer": "शिवाई या देवतेवरून",
+    "evidence": "शिवाजी महाराजांचे नाव शिवाई या देवतेवरून ठेवण्यात आले.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "mr-q-004",
+    "doc_id": "mr-002",
+    "query": "महाराष्ट्राची राजधानी कोणती आहे?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "मुंबई",
+    "evidence": "जवळपास ११ कोटी लोकसंख्या असलेल्या महाराष्ट्राची राजधानी मुंबई आहे.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "mr-q-005",
+    "doc_id": "mr-002",
+    "query": "शालिवाहन शक पंचांग कोणी सुरू केले?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "गौतमीपुत्र सातकर्णी (शालिवाहन) याने",
+    "evidence": "इ.स. ७८ मध्ये महाराष्ट्राचा राज्यकर्ता गौतमीपुत्र सातकर्णी किंवा शातकारणी (शालिवाहन) हा होता. त्याने सुरू केलेले शालिवाहन शक पंचांग आजही रूढ आहे.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "mr-q-006",
+    "doc_id": "mr-002",
+    "query": "सातवाहनांची राजभाषा कोणती होती?",
+    "difficulty": "hard",
+    "answerable": true,
+    "reference_answer": "महाराष्ट्री प्राकृत भाषा",
+    "evidence": "महाराष्ट्री प्राकृत भाषा, (जी नंतर आधुनिक मराठी भाषेत रूपांतरीत झाली) सातवाहनांची राजभाषा होती.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "mr-q-007",
+    "doc_id": "mr-002",
+    "query": "महाराष्ट्रात एकूण किती जिल्हे आहेत?",
+    "difficulty": "medium",
+    "answerable": false,
+    "passage_hint": "क्षेत्रफळाच्या दृष्टीने महाराष्ट्र भारतातील तिसरे",
+    "notes": "trap: passage covers area, population and borders, not district count; needs native-speaker verification"
+  },
+  {
+    "example_id": "ta-q-001",
+    "doc_id": "ta-001",
+    "query": "திருக்குறளை இயற்றியவர் யார்?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "திருவள்ளுவர்",
+    "evidence": "இதனை இயற்றியவர் திருவள்ளுவர் என்று அறியப்படுகிறார்.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "ta-q-002",
+    "doc_id": "ta-001",
+    "query": "திருக்குறள் எத்தனை ஈரடிச் செய்யுள்களைக் கொண்டது?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "1,330 ஈரடிச் செய்யுள்கள்",
+    "evidence": "குறள் வெண்பா என்னும் பாவகையினாலான 1,330 ஈரடிச் செய்யுள்களைக் கொண்டது",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "ta-q-003",
+    "doc_id": "ta-001",
+    "query": "திருக்குறள் முதன் முறையாக எப்போது அச்சுக்கு வந்தது?",
+    "difficulty": "hard",
+    "answerable": true,
+    "reference_answer": "1812-ஆம் ஆண்டு",
+    "evidence": "1812-ஆம் ஆண்டு முதன் முறையாகத் தஞ்சையைச் சேர்ந்த ஞானப்பிரகாசர் முயற்சியால் அச்சுக்கு வந்ததிலிருந்து",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "ta-q-004",
+    "doc_id": "ta-002",
+    "query": "தமிழ்நாட்டின் தலைநகரம் எது?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "சென்னை",
+    "evidence": "இதன் தலைநகரமாக சென்னை உள்ளது.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "ta-q-005",
+    "doc_id": "ta-002",
+    "query": "இப்பகுதிக்கு \"தமிழ் நாடு\" என்ற பெயர் எந்த ஆண்டில் வழங்கப்பட்டது?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "1969 இல்",
+    "evidence": "1969 இல் \"தமிழ் நாடு\" என பெயர் மாற்றப்பட்டது.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "ta-q-006",
+    "doc_id": "ta-002",
+    "query": "தமிழ்நாட்டின் பரப்பளவில் எத்தனை சதவீதம் காடுகள் உள்ளன?",
+    "difficulty": "hard",
+    "answerable": true,
+    "reference_answer": "ஏறத்தாழ 17.4%",
+    "evidence": "மாநிலத்தின் பரப்பளவில் ஏறத்தாழ 17.4% காடுகளைக் கொண்டுள்ள",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "ta-q-007",
+    "doc_id": "ta-001",
+    "query": "திருவள்ளுவர் எந்த ஊரில் பிறந்தார்?",
+    "difficulty": "medium",
+    "answerable": false,
+    "passage_hint": "இதனை இயற்றியவர் திருவள்ளுவர்",
+    "notes": "trap: passage names the author but never his birthplace; needs native-speaker verification"
+  },
+  {
+    "example_id": "gu-q-001",
+    "doc_id": "gu-001",
+    "query": "ગુજરાતનું પાટનગર કયું છે?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "ગાંધીનગર",
+    "evidence": "ગુજરાતનું પાટનગર ગાંધીનગર છે, જયારે તેનું સૌથી મોટું નગર અમદાવાદ છે.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "gu-q-002",
+    "doc_id": "gu-001",
+    "query": "ગુજરાત રાજ્યની સ્થાપના ક્યારે અને કેવી રીતે થઈ હતી?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "મે ૧, ૧૯૬૦ના રોજ બૃહદ મુંબઇ રાજ્યમાંથી ગુજરાતી બોલાતા વિસ્તારો અલગ પાડીને",
+    "evidence": "ગુજરાત રાજ્યની સ્થાપના મે ૧, ૧૯૬૦ના રોજ બૃહદ મુંબઇ રાજ્યમાંથી જ્યાં ગુજરાતી બોલાતી હોય તેવા વિસ્તારો અલગ પાડીને કરવામાં આવી હતી.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "gu-q-003",
+    "doc_id": "gu-001",
+    "query": "વૈદિક કાળમાં ગુજરાત કયા નામે ઓળખાતું હતું?",
+    "difficulty": "hard",
+    "answerable": true,
+    "reference_answer": "આનર્ત દેશ",
+    "evidence": "વૈદિક કાળમાં ગુજરાતને આનર્ત દેશ તરીકે ઓળખવામાં આવતો હતો.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "gu-q-004",
+    "doc_id": "gu-002",
+    "query": "સરદાર વલ્લભભાઈ પટેલ તેમના દૃઢ મનોબળને કારણે કયા નામથી ઓળખાય છે?",
+    "difficulty": "easy",
+    "answerable": true,
+    "reference_answer": "લોખંડી પુરુષ",
+    "evidence": "તેમના દૃઢ મનોબળને કારણે લોખંડી પુરુષ તરીકે પણ ઓળખાય છે.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "gu-q-005",
+    "doc_id": "gu-002",
+    "query": "સરદાર પટેલે કેટલાં રજવાડાંને એકત્રિત કરીને અખંડ ભારતનું નિર્માણ કર્યું?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "૫૬૫ અર્ધસ્વાયત્ત રજવાડાં",
+    "evidence": "સરદારે ૫૬૫ અર્ધસ્વાયત્ત રજવાડાં અને બ્રિટિશ-રાજ વખતની રિયાસતોને એકત્રિત કરી એક અખંડ ભારતના નિર્માણનું બીડું ઝડપ્યું.",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "gu-q-006",
+    "doc_id": "gu-002",
+    "query": "સરદાર પટેલનો ઉછેર કયા ગામમાં થયો હતો?",
+    "difficulty": "medium",
+    "answerable": true,
+    "reference_answer": "કરમસદ",
+    "evidence": "તેમનો ઉછેર ગુજરાતના કરમસદ ગામમાં થયેલો",
+    "notes": "author-written from native article; needs native-speaker verification"
+  },
+  {
+    "example_id": "gu-q-007",
+    "doc_id": "gu-002",
+    "query": "સરદાર પટેલનો જન્મ કયા શહેરમાં થયો હતો?",
+    "difficulty": "hard",
+    "answerable": false,
+    "passage_hint": "તેમનો ઉછેર ગુજરાતના કરમસદ ગામમાં",
+    "notes": "trap: passage states upbringing village, not birth city; needs native-speaker verification"
+  }
+]
