@@ -43,11 +43,13 @@ tests/       global test suite
 
 ## Quickstart
 
+Installs into the global Python (3.12+), no virtualenv:
+
 ```
-uv sync
-uv run indicrag validate
-uv run indicrag stats
-uv run pytest
+python -m pip install -e ".[dev]"
+indicrag validate
+indicrag stats
+pytest
 ```
 
 ## Data schema

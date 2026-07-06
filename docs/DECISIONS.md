@@ -38,6 +38,15 @@ Keeps starter documents readable and hand-checkable. Full-length documents arriv
 
 Wikipedia text changes over time. Re-running scripts/fetch_wikipedia.py rewrites documents.jsonl and can orphan dev.jsonl passages. The breakage is loud (validate fails, build fails on missing evidence) but recovery means re-checking QA pairs, so the corpus is treated as frozen.
 
+## D-012 (2026-07-06): Global Python environment, no virtualenv
+
+User decision: everything installs into the global Python 3.12, no .venv
+and no uv-managed environment. `python -m pip install -e ".[dev]"` is
+the setup command; uv.lock was dropped and dev dependencies moved from
+dependency-groups to optional-dependencies so plain pip handles them.
+Reproducibility relies on pyproject version bounds instead of a
+lockfile. This supersedes D-004 for day-to-day use.
+
 ## D-011 (2026-07-06): LF line endings enforced via .gitattributes
 
 The rebuild-determinism test compares dev.jsonl bytes. With git's default

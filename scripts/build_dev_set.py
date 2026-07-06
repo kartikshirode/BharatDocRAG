@@ -5,7 +5,7 @@ offsets. This script locates the paragraph containing the evidence, uses
 it as the gold passage, and computes spans mechanically. Wrong offsets
 are impossible by construction; a typo in an evidence string fails loudly.
 
-Run: uv run python scripts/build_dev_set.py
+Run: python scripts/build_dev_set.py
 """
 
 from __future__ import annotations

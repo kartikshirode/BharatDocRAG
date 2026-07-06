@@ -23,6 +23,10 @@ Workflow notes:
 - Audit ran inline after the subagent run was declined (see D-010); five findings, all fixed same session.
 - Windows cp1252 console bit twice; every entry point now forces UTF-8 stdout (D-005).
 
+Post-session addendum (same day): environment switched from uv-managed
+.venv to the global Python at user request (D-012); HANDOFF.md,
+REPO_MAP.md and progress/week-01.md added as standing session artifacts.
+
 Misalignments with PLAN.md:
 
 - PIB documents deferred in favor of Wikipedia for the starter set (D-001).

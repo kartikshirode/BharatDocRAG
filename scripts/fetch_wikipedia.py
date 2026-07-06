@@ -11,7 +11,7 @@ fails on passage mismatch, build_dev_set.py fails on missing evidence),
 but the fix is to re-run build_dev_set.py and re-check the QA pairs, so
 do not refetch casually.
 
-Run: uv run python scripts/fetch_wikipedia.py
+Run: python scripts/fetch_wikipedia.py
 """
 
 from __future__ import annotations
