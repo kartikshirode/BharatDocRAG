@@ -13,11 +13,18 @@ authors = [{ name = "Kartik Shirode", email = "kartikshirode123@gmail.com" }]
 dependencies = [
     "pydantic>=2.7",
     "pyyaml>=6.0",
+    "numpy>=1.26",
+    "faiss-cpu>=1.8",
+    "pytrec-eval-terrier>=0.5.8",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.2",
+]
+# Heavy, local-only. CI and tests use the "stub" embedder instead.
+embeddings = [
+    "sentence-transformers>=3.0",
 ]
 
 [project.scripts]
