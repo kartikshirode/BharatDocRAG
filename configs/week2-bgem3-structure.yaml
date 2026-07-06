@@ -1,0 +1,21 @@
+# Week 2 baseline, structure-aware chunking arm. Same everything as the
+# fixed arm except the chunker, so the comparison isolates chunking.
+
+name: w2-bgem3-structure
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: structure
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: BAAI/bge-m3
+  batch_size: 16
+
+retrieval:
+  mode: dense
+  top_k: 10
+
+seed: 42

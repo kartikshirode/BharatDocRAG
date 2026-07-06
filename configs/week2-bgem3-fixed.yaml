@@ -1,0 +1,22 @@
+# Week 2 baseline, fixed-token chunking arm.
+# Needs the embeddings extra: python -m pip install -e ".[embeddings]"
+# First run downloads BGE-M3 (~2 GB).
+
+name: w2-bgem3-fixed
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: fixed
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: BAAI/bge-m3
+  batch_size: 16
+
+retrieval:
+  mode: dense
+  top_k: 10
+
+seed: 42

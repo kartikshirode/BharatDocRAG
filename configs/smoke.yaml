@@ -1,0 +1,23 @@
+# CI smoke config. The stub embedder needs no downloads and runs on any
+# CPU in seconds, so this exercises the full chunk-index-retrieve-score
+# path without touching real models. Numbers from this config mean
+# nothing; only completion does.
+
+name: smoke-stub-structure
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: structure
+  size_tokens: 128
+  overlap_tokens: 16
+
+embedding:
+  model: stub
+  batch_size: 32
+
+retrieval:
+  mode: dense
+  top_k: 10
+
+seed: 42
