@@ -1,0 +1,30 @@
+# Experiment config format, frozen in week 1.
+# Unknown keys are rejected at load time. The config hash goes into every
+# artifact path, so editing any value here creates a new artifact set.
+
+name: baseline-dense-bgem3
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: structure   # fixed | structure | semantic
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: BAAI/bge-m3
+  batch_size: 32
+
+retrieval:
+  mode: hybrid          # dense | hybrid
+  top_k: 10
+
+# Omit these two blocks entirely to run retrieval-only without reranking.
+# reranker:
+#   model: BAAI/bge-reranker-v2-m3
+#   top_k_in: 20
+# generator:
+#   model: google/gemma-3-4b-it
+#   max_new_tokens: 512
+
+seed: 42
