@@ -69,7 +69,9 @@ def run_experiment(
     run_dir.mkdir(parents=True, exist_ok=True)
     write_jsonl(run_dir / "traces.jsonl", traces)
     (run_dir / "metrics.json").write_text(
-        json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(metrics, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     provenance = {
         "config": cfg.model_dump(mode="json"),
@@ -80,7 +82,7 @@ def run_experiment(
         "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     (run_dir / "config.json").write_text(
-        json.dumps(provenance, indent=2) + "\n", encoding="utf-8"
+        json.dumps(provenance, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     return {

@@ -145,6 +145,6 @@ def build_or_load_index(
         "dim": int(vectors.shape[1]),
     }
     (dir / "manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     return DenseIndex(key=key, dir=dir, chunks=chunks, index=index, cached=False)
