@@ -8,3 +8,4 @@ build/
 artifacts/
 .ruff_cache/
 .ipynb_checkpoints/
+.claude/weekly-loop.state
