@@ -32,6 +32,17 @@ This maps to Sarvam AI-style work because it focuses on production Indian-langua
 
 The project should make an interviewer think: this person can evaluate multilingual LLM systems in messy real-world conditions and knows the prior art.
 
+## Zero-budget ground rules
+
+There is no money in this project. No paid APIs, no cloud GPU rental, no paid tools. Everything must be open weights or inside a genuinely free tier. The staged experiment design keeps total compute small enough for this to work, but it changes some defaults:
+
+- Compute: local machine for BM25, indexing, and small embedding models. Kaggle free GPU quota (roughly 30 hours/week on T4) or Colab free tier for embedding sweeps, reranking, and generation. Batch GPU work to fit the weekly quota.
+- Generation: quantized Gemma 3 4B via Ollama locally, or 12B on Kaggle. Hosted comparisons only through free tiers: Groq (Llama 3.3 70B, about 1,000 requests/day free), OpenRouter free models, Gemini API free tier. Limits change without notice, so check them before each run.
+- Sarvam: signup gives about Rs 100 in free credits. That covers a small-sample comparison of a few hundred queries, not a full run. Report it as a small-sample result and label it as such. Sarvam-1 (2B, open weights) runs locally as the open Sarvam representative.
+- LLM judge: free-tier Gemini Flash or Groq as the judge, with every judge call cached to disk keyed by (model, prompt hash) so re-runs never re-spend quota. Fallback: local quantized Gemma 3 12B as judge on Kaggle. The week 6 calibration set is what makes whichever judge gets used trustworthy.
+- Hosting: public GitHub repo (free Actions minutes), Hugging Face for the dataset and leaderboard Space, Streamlit Community Cloud for the dashboard. All free.
+- Cost metric stays. Report projected cost per 1,000 queries from published API prices even though the runs themselves cost nothing. Zero spend does not mean cost is unmeasurable, and reporting it anyway reads well.
+
 ## MVP scope
 
 Four languages: Hindi, Marathi, Tamil, Gujarati. Two scripts covered poorly by most tooling (Tamil, Gujarati) and two Devanagari languages at different resource levels. Keep this.
@@ -47,7 +58,7 @@ Four languages: Hindi, Marathi, Tamil, Gujarati. Two scripts covered poorly by m
   - Optional cost ablation: EmbeddingGemma-308M (arXiv 2509.20354), the strongest sub-500M model, to answer "what do you lose on Indic scripts by going small/on-device".
 - Retrieval: dense-only and hybrid (BM25 + dense with reciprocal rank fusion). Use bm25s instead of rank-bm25 (much faster). Important detail: whitespace tokenization is a poor fit for Tamil and sandhi-heavy text, so run BM25 with Indic tokenization (indic-nlp-library) and note the choice in the report. This one detail signals real multilingual depth.
 - Reranking: BGE-reranker-v2-m3 vs no reranker. Stretch options: Qwen3-Reranker-0.6B or jina-reranker-v3 (arXiv 2509.25085).
-- Generation: one local open model (Gemma 3 4B or 12B via Ollama/vLLM, strong Indic coverage for its size) and the Sarvam API as the optional hosted comparison. Prompt requires citations to chunk ids.
+- Generation: one local open model (Gemma 3 4B or 12B, strong Indic coverage for its size) as the primary generator, plus one free-tier hosted comparison (Groq Llama 3.3 70B or Gemini Flash) and a small-sample Sarvam run on signup credits. Prompt requires citations to chunk ids.
 - Unanswerable queries: include a small set (10-15% of queries) in the MVP, not the stretch phase. NoMIRACL showed multilingual models hallucinate heavily on irrelevant contexts; abstention numbers are cheap to add early and are a differentiator.
 
 ### Experiment design (this is the efficiency fix)
