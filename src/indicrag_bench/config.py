@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from indicrag_bench.schema import LANGUAGES, SourceType
 
@@ -25,6 +25,14 @@ class ChunkingConfig(BaseModel):
     strategy: Literal["fixed", "structure", "semantic"]
     size_tokens: int = 256
     overlap_tokens: int = 32
+
+    @model_validator(mode="after")
+    def sane_sizes(self) -> "ChunkingConfig":
+        if self.size_tokens < 1:
+            raise ValueError("size_tokens must be at least 1")
+        if not (0 <= self.overlap_tokens < self.size_tokens):
+            raise ValueError("overlap_tokens must be >= 0 and smaller than size_tokens")
+        return self
 
 
 class EmbeddingConfig(BaseModel):
