@@ -1,0 +1,216 @@
+{
+  "n_queries": 24,
+  "overall": {
+    "recall@1": 0.6875,
+    "recall@5": 0.9792,
+    "recall@10": 1.0,
+    "mrr@10": 0.9792,
+    "ndcg@10": 0.967
+  },
+  "by_language": {
+    "gu": {
+      "n_queries": 6,
+      "recall@1": 0.9167,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "hi": {
+      "n_queries": 6,
+      "recall@1": 0.8333,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.9167,
+      "ndcg@10": 0.9489
+    },
+    "mr": {
+      "n_queries": 6,
+      "recall@1": 0.5,
+      "recall@5": 0.9167,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.9191
+    },
+    "ta": {
+      "n_queries": 6,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    }
+  },
+  "per_query": {
+    "hi-q-001": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "hi-q-002": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "hi-q-003": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "hi-q-004": {
+      "mrr@10": 0.5,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.6934
+    },
+    "hi-q-005": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "hi-q-006": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "mr-q-001": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.9197
+    },
+    "mr-q-002": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "mr-q-003": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.9197
+    },
+    "mr-q-004": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "mr-q-005": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "ndcg@10": 0.7977
+    },
+    "mr-q-006": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.8772
+    },
+    "ta-q-001": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "ta-q-002": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "ta-q-003": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "ta-q-004": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "ta-q-005": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "ta-q-006": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "gu-q-001": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "gu-q-002": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "gu-q-003": {
+      "mrr@10": 1.0,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "gu-q-004": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "gu-q-005": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "gu-q-006": {
+      "mrr@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    }
+  },
+  "n_traced": 28,
+  "n_unanswerable_traced": 4
+}

@@ -1,0 +1,33 @@
+{
+  "config": {
+    "name": "w2-bgem3-fixed",
+    "languages": [
+      "gu",
+      "hi",
+      "mr",
+      "ta"
+    ],
+    "source_type": "clean_text",
+    "chunking": {
+      "strategy": "fixed",
+      "size_tokens": 256,
+      "overlap_tokens": 32
+    },
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "batch_size": 16
+    },
+    "retrieval": {
+      "mode": "dense",
+      "top_k": 10
+    },
+    "reranker": null,
+    "generator": null,
+    "seed": 42
+  },
+  "config_hash": "5ebd4c3a2536",
+  "index_key": "7e76640337da968c",
+  "index_cached": false,
+  "n_chunks": 21,
+  "finished_at": "2026-07-06T09:06:46+00:00"
+}

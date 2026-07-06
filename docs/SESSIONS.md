@@ -33,3 +33,33 @@ Misalignments with PLAN.md:
 - QA pairs are author-checked only. Native-speaker verification is still open and tracked in each record's notes field. This is the main data-quality debt going into week 2.
 
 Next session: Week 2, clean-text baseline. Ingestion, both chunkers, BGE-M3 dense index, first Recall/MRR numbers, plus CI smoke benchmark and artifact caching while the codebase is small.
+
+## Session 2 (2026-07-06): Week 2, clean-text retrieval baseline
+
+Scope from PLAN.md: ingestion, both chunkers, BGE-M3 dense index, first Recall/MRR numbers via pytrec_eval, config hashing wired into artifact paths, artifact caching, CI smoke benchmark.
+
+Shipped:
+
+- Indic sentence splitter (chunking.py): danda/double danda, period handling that survives missing spaces and decimal numbers, newline as hard boundary, short-fragment merge for initials. Checked against the real corpus, no fragment sentences (D-013).
+- Both chunkers over char offsets into document text: fixed token windows with overlap, structure-aware sentence packing with hard-split fallback for oversized sentences. Coverage invariant tested: every non-whitespace char lands in a chunk.
+- Embedding interface (embedding.py) with two backends: BGE-M3 through sentence-transformers, and a deterministic hashing stub that carries tests and CI (D-017).
+- FAISS dense index with content-addressed caching (index.py): cache key covers corpus fingerprint, chunking, embedding model; top_k and experiment name stay out (D-015).
+- Retrieval runner with full per-query traces, evaluation through pytrec_eval with chunk-overlap qrels (D-016), `indicrag run` CLI command printing a per-language metrics table.
+- Configs: smoke.yaml (stub, CI), week2-bgem3-fixed.yaml, week2-bgem3-structure.yaml.
+- CI workflow: tests, dataset validation, smoke run on every push.
+- Global suite grew 28 to 62 tests; week 1 tests untouched and passing.
+- Baseline numbers for both chunking arms in progress/week-02.md and results/week-02/.
+
+Workflow notes:
+
+- Temp weekly tests lived in the scratchpad, got promoted into tests/test_chunking.py, test_embedding.py, test_pipeline.py, then deleted.
+- Audit ran inline again (same as D-010). Findings fixed in-session: corrupt index cache crashed instead of rebuilding, metric aggregation averaged rounded values, CLI dumped a raw traceback on not-implemented config blocks, fixed_spans could loop forever on bad direct input, README lacked the reproducible run command.
+- Two environment fights, both documented in D-018: broken global TensorFlow killing the process on import (fixed with USE_TF=0 in the embedding backend) and a pyarrow too old for the installed datasets (upgraded 16 to 24).
+- Docs moved under docs/ (D-019); REPO_MAP and README links updated.
+
+Misalignments with PLAN.md:
+
+- PLAN week 2 mentions uv setup; the project runs on global Python per D-012, so nothing to do there.
+- indic-nlp-library deferred to week 3 where BM25 tokenization actually needs it (D-013).
+
+Next session: Week 3, retrieval comparison. Add multilingual-e5-base and Qwen3-Embedding-0.6B, hybrid retrieval with bm25s and Indic-aware tokenization, reciprocal rank fusion, the one-factor-at-a-time matrix plus the chunking x embedding factorial, first failure analysis.

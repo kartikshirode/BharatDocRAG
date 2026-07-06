@@ -57,3 +57,31 @@ script writes LF, failing the test on every machine except this one.
 ## D-010 (2026-07-06): Week 1 audit ran inline instead of via subagent
 
 The session workflow calls for a fresh-context audit. The subagent run was declined, so the audit ran as a manual checklist pass instead. Findings fixed: cp1252 crash risk in the CLI, order-sensitive config hash for languages, missing doc_id-in-supporting_doc_ids rule, missing LICENSE file, undocumented refetch hazard.
+
+## D-013 (2026-07-06): In-house Indic sentence splitter, not indic-nlp-library
+
+PLAN.md names indic-nlp-library for Indic tokenization. Week 2 only needs sentence boundaries for the structure chunker, and that fits in about 60 lines: danda and double danda always split, periods split unless they sit inside a number, newlines are hard boundaries, and fragments under 10 chars (initials like "पु. ल.") merge forward instead of becoming one-word sentences. The library still arrives in week 3, where BM25 needs real word tokenization. If failure analysis shows bad splits, the splitter is one function behind one interface; swapping it is cheap.
+
+## D-014 (2026-07-06): Whitespace tokens are the chunk-size unit
+
+size_tokens counts regex \S+ pieces, not model-tokenizer tokens. Crude for agglutinative Tamil, but it is the same yardstick for both strategies, which is what a chunking comparison needs. Model-tokenizer budgets matter once a context window can actually overflow; revisit then.
+
+## D-015 (2026-07-06): Index cache key is narrower than the config hash
+
+Embeddings are the expensive artifact. Changing top_k or renaming an experiment must never re-embed the corpus, so artifacts/index/<key> is keyed only by what changes the index: languages, source_type, chunking config, embedding model, and a fingerprint of the selected corpus content. Run outputs (traces, metrics) live separately under artifacts/runs/<name>-<confighash>. batch_size is excluded from the key: it changes speed, not output.
+
+## D-016 (2026-07-06): Relevance is chunk-level passage overlap
+
+A retrieved chunk counts as relevant when it overlaps the gold passage span inside the example's document. Document-level relevance would be nearly free with 8 documents, any system would score high. Both chunkers cover every non-whitespace character, so an answerable query always has at least one relevant chunk; evaluation raises if that invariant breaks instead of scoring garbage. Unanswerable traps get traced but stay out of retrieval metrics. MRR is reported at depth 10; the run is truncated before scoring, so recip_rank from trec_eval is exactly MRR@10.
+
+## D-017 (2026-07-06): Stub embedder is a first-class backend
+
+embedding.model "stub" selects a deterministic character-trigram hashing embedder: no downloads, no torch, and enough lexical signal that tests can assert real rankings. The test suite and the CI smoke benchmark run on it, which let sentence-transformers move to the optional [embeddings] extra; CI installs stay small. Stub numbers mean nothing beyond "the pipeline runs end to end".
+
+## D-018 (2026-07-06): USE_TF=0 forced, pyarrow upgraded 16 to 24
+
+Two environment landmines surfaced while wiring BGE-M3. The global TensorFlow install kills the process with an access violation (exit code 5, no traceback) the moment transformers imports it; the embedding backend now sets USE_TF=0 before importing sentence-transformers, and nothing in this project needs TF. Separately, the installed datasets 4.8.4 calls pyarrow.json_(), which pyarrow 16.1.0 lacks, so pyarrow moved to 24.0.0. Neither package is a direct dependency of this repo.
+
+## D-019 (2026-07-06): Project docs live under docs/
+
+PLAN.md, HANDOFF.md, REPO_MAP.md and progress/ moved from the repo root into docs/ (user move, committed in the week 2 session). The root keeps README, LICENSE and packaging files only.
