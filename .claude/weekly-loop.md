@@ -8,12 +8,18 @@
 - sessions: docs/SESSIONS.md
 - progress_dir: docs/progress/ (files week-NN.md, zero-padded)
 - repo_map: docs/REPO_MAP.md
+- audit_dir: docs/audit/ (files week-NN.md, zero-padded, auditor findings verbatim)
 - sentinel: .claude/weekly-loop.state (gitignored; never commit it)
 
 ## Markers (literal greps)
 
 - progress done marker: "Status: done"
 - handoff next-week marker: "Next task: Week {N+1}"
+- audit marker: "Findings:"
+
+## Loop policy
+
+- checkpoint_every: none (full autopilot per user decision; human reads progress and audit docs at halts)
 
 ## Gate commands (all must exit 0)
 
