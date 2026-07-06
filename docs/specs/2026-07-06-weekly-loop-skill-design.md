@@ -22,6 +22,7 @@ All gates are mechanical: shell commands and literal greps, run by the superviso
 4. docs/progress/week-NN.md exists and contains the done marker.
 5. HANDOFF contains the literal next-week marker (grep, not judgment).
 6. Changed files overlap the scope files the agent declared in its report.
+7. Audit findings file (docs/audit/week-NN.md) exists and contains the "Findings:" marker. This gates audit occurrence, not just delivery; the limit is stated honestly: it proves an audit artifact exists, and fabricating one without running the auditor falls under the never-fake rule. Accepted residuals, both reviewer-flagged: the fix-agent's diff is re-gated mechanically but not re-audited (smallest diffs of the cycle, audit cost not justified), and full autopilot skips the between-week human read unless checkpoint_every is set in config (IndicRAG runs checkpoint_every: none by user decision).
 
 Dropped from the earlier draft: the 3+ commit count gate (rewards padding; commit conventions stay as executor guidance). Honest limit, stated in the skill: gates prove integrity and regression, not approach correctness. The audit is a consistency check, not a correctness oracle; human correctness review happens by reading progress docs between weeks.
 

@@ -96,3 +96,13 @@ verified by a supervisor, halt on PLAN-DONE, GATE-FAIL,
 BLOCKED-ON-USER or DIRTY-TREE. Design spec:
 docs/specs/2026-07-06-weekly-loop-skill-design.md. First run must be
 a supervised one-shot of week 3 before unattended looping.
+
+## D-021 (2026-07-06): Audit occurrence is a mechanical gate
+
+Reviewer finding: audit delivery was guaranteed but execution was
+honor-system. The week-agent now writes the auditor's findings
+verbatim to docs/audit/week-NN.md ending with a "Findings: N" line,
+and the supervisor gates on that file plus marker. Also added: the
+checkpoint_every loop knob (IndicRAG stays on full autopilot, risk
+stated in the skill), and stale-sentinel guidance for human commits
+made during halts. Fix-agent diffs stay unaudited by choice.
