@@ -38,6 +38,13 @@ Keeps starter documents readable and hand-checkable. Full-length documents arriv
 
 Wikipedia text changes over time. Re-running scripts/fetch_wikipedia.py rewrites documents.jsonl and can orphan dev.jsonl passages. The breakage is loud (validate fails, build fails on missing evidence) but recovery means re-checking QA pairs, so the corpus is treated as frozen.
 
+## D-011 (2026-07-06): LF line endings enforced via .gitattributes
+
+The rebuild-determinism test compares dev.jsonl bytes. With git's default
+autocrlf on Windows, a fresh clone would check out CRLF while the build
+script writes LF, failing the test on every machine except this one.
+`* text=auto eol=lf` pins the working tree to LF everywhere.
+
 ## D-010 (2026-07-06): Week 1 audit ran inline instead of via subagent
 
 The session workflow calls for a fresh-context audit. The subagent run was declined, so the audit ran as a manual checklist pass instead. Findings fixed: cp1252 crash risk in the CLI, order-sensitive config hash for languages, missing doc_id-in-supporting_doc_ids rule, missing LICENSE file, undocumented refetch hazard.
