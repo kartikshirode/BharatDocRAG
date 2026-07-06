@@ -36,6 +36,7 @@ Gitignored sentinel file (.claude/weekly-loop.state) written at tick start with 
 - Inner fix loop capped at 3 attempts per failing test or gate, then step back and diagnose root cause; still failing at week end means an honest FAILED report, not thrash.
 - Temp weekly tests: promote the ones that generalize into the global suite, delete only scaffolding.
 - Fix-agent receives the gate output and the dead or failed week-agent's final report, not gate output alone.
+- Audit prompt delivery is structural, not best-effort: the supervisor pastes the full audit prompt into the week-agent prompt as a required placeholder, exactly like the config. The week-agent never reads skill files, so step 6 cannot silently degrade when a subagent lacks skill-directory access (post-ship audit finding, fixed same day).
 
 ## Testing
 
