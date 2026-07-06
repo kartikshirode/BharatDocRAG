@@ -85,3 +85,14 @@ Two environment landmines surfaced while wiring BGE-M3. The global TensorFlow in
 ## D-019 (2026-07-06): Project docs live under docs/
 
 PLAN.md, HANDOFF.md, REPO_MAP.md and progress/ moved from the repo root into docs/ (user move, committed in the week 2 session). The root keeps README, LICENSE and packaging files only.
+
+## D-020 (2026-07-06): Weekly workflow encoded as the weekly-loop skill
+
+The 9-step session workflow now lives as a generic skill in the user's
+global skills directory; this repo carries only .claude/weekly-loop.md
+(paths, gate commands, markers, blocked-triggers). Weeks can run on
+autopilot under /loop: one fresh agent per week, mechanical gates
+verified by a supervisor, halt on PLAN-DONE, GATE-FAIL,
+BLOCKED-ON-USER or DIRTY-TREE. Design spec:
+docs/specs/2026-07-06-weekly-loop-skill-design.md. First run must be
+a supervised one-shot of week 3 before unattended looping.

@@ -63,3 +63,16 @@ Misalignments with PLAN.md:
 - indic-nlp-library deferred to week 3 where BM25 tokenization actually needs it (D-013).
 
 Next session: Week 3, retrieval comparison. Add multilingual-e5-base and Qwen3-Embedding-0.6B, hybrid retrieval with bm25s and Indic-aware tokenization, reciprocal rank fusion, the one-factor-at-a-time matrix plus the chunking x embedding factorial, first failure analysis.
+
+## Session 3 (2026-07-06): weekly-loop skill (infrastructure, no plan-week)
+
+Designed and shipped the weekly-loop skill instead of executing a plan
+week. Brainstormed topology (fresh agent per week, thin supervisor,
+full autopilot, generic with per-repo config), took an 11-point design
+review, reworked the gate layer to mechanical checks only, added the
+crash sentinel and the never-fake-a-blocked-step rule. Wording
+micro-tested with 5 fresh subagents (3 blocked-step scenarios, 2
+parallel-write scenarios): 5/5 complied, including against a
+false-authority prompt suggesting MTEB scores as proxy data. Repo
+gained the spec, the config and D-020. Week 3 remains next and should
+be the skill's supervised first run.
