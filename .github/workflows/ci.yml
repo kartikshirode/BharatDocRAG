@@ -1,0 +1,32 @@
+# Smoke benchmark: full test suite, dataset validation, and one tiny
+# end-to-end retrieval run on the stub embedder. CPU-only, no model
+# downloads, finishes in a couple of minutes.
+
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+
+      - name: Tests
+        run: pytest -q
+
+      - name: Validate dataset
+        run: indicrag validate
+
+      - name: Smoke benchmark
+        run: indicrag run --config configs/smoke.yaml --force
