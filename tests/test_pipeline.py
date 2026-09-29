@@ -150,12 +150,28 @@ class TestEndToEnd:
         for artifact in ("traces.jsonl", "metrics.json", "config.json"):
             assert (run_dir / artifact).exists()
 
-    def test_hybrid_mode_fails_loudly(self, tmp_path):
-        cfg = stub_cfg(retrieval={"mode": "hybrid", "top_k": 10})
-        with pytest.raises(NotImplementedError):
-            run_experiment(
-                cfg, documents_path=DOCS, examples_path=DEV, artifacts_root=tmp_path
-            )
+    def test_full_hybrid_run_on_shipped_dataset(self, tmp_path):
+        # Week 2 asserted hybrid mode fails loudly; week 3 implemented it,
+        # so the assertion flipped to a real end-to-end run.
+        cfg = stub_cfg(name="testcfg-hybrid", retrieval={"mode": "hybrid", "top_k": 10})
+        result = run_experiment(
+            cfg, documents_path=DOCS, examples_path=DEV, artifacts_root=tmp_path
+        )
+        m = result["metrics"]
+        assert m["n_queries"] == 24
+        assert m["n_traced"] == 28
+        for key in ("recall@1", "recall@5", "recall@10", "mrr@10", "ndcg@10"):
+            assert 0.0 <= m["overall"][key] <= 1.0
+        # Hybrid traces must say which side of the fusion produced each hit.
+        import json
+
+        run_dir = Path(result["run_dir"])
+        first = json.loads(
+            (run_dir / "traces.jsonl").read_text(encoding="utf-8").splitlines()[0]
+        )
+        for row in first["results"]:
+            assert "dense_rank" in row and "sparse_rank" in row
+            assert row["dense_rank"] is not None or row["sparse_rank"] is not None
 
     def test_reranker_block_fails_loudly(self, tmp_path):
         cfg = stub_cfg(reranker={"model": "BAAI/bge-reranker-v2-m3", "top_k_in": 20})
