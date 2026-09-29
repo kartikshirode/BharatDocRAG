@@ -1,0 +1,21 @@
+# Week 3 factorial cell: multilingual-e5-base with fixed chunking.
+
+name: w3-e5-fixed-hybrid
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: fixed
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: intfloat/multilingual-e5-base
+  batch_size: 32
+
+retrieval:
+  mode: hybrid
+  top_k: 10
+  rrf_k: 60
+
+seed: 42

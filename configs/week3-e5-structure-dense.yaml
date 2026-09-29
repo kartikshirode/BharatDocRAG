@@ -1,0 +1,22 @@
+# Week 3 expansion arm: hybrid looked slightly worse than dense for
+# BGE-M3 at recall@5, so the mode axis gets the mini-factorial the plan
+# reserves for surprising one-factor results. Dense e5, cached index.
+
+name: w3-e5-structure-dense
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: structure
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: intfloat/multilingual-e5-base
+  batch_size: 32
+
+retrieval:
+  mode: dense
+  top_k: 10
+
+seed: 42

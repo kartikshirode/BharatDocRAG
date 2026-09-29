@@ -1,0 +1,22 @@
+# Week 3 chunking arm: fixed windows against the structure default.
+# Also one cell of the chunking x embedding factorial.
+
+name: w3-bgem3-fixed-hybrid
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: fixed
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: BAAI/bge-m3
+  batch_size: 16
+
+retrieval:
+  mode: hybrid
+  top_k: 10
+  rrf_k: 60
+
+seed: 42

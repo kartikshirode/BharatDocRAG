@@ -1,0 +1,22 @@
+# Week 3 retrieval-mode arm: dense-only against the hybrid default.
+# Same index as the default arm (mode is not part of the index key),
+# so this run reuses the cached embeddings.
+
+name: w3-bgem3-structure-dense
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: structure
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: BAAI/bge-m3
+  batch_size: 16
+
+retrieval:
+  mode: dense
+  top_k: 10
+
+seed: 42

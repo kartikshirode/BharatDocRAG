@@ -1,0 +1,23 @@
+# Week 3 embedding arm: multilingual-e5-base against the BGE-M3 default.
+# E5 gets "query: " / "passage: " prefixes from the model registry in
+# embedding.py; nothing here needs to say so.
+
+name: w3-e5-structure-hybrid
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: structure
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: intfloat/multilingual-e5-base
+  batch_size: 32
+
+retrieval:
+  mode: hybrid
+  top_k: 10
+  rrf_k: 60
+
+seed: 42

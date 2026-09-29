@@ -1,0 +1,21 @@
+# Week 3 expansion arm: dense Qwen3-Embedding-0.6B, cached index. See
+# week3-e5-structure-dense.yaml for why the mode axis got expanded.
+
+name: w3-qwen3-structure-dense
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: structure
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: Qwen/Qwen3-Embedding-0.6B
+  batch_size: 8
+
+retrieval:
+  mode: dense
+  top_k: 10
+
+seed: 42

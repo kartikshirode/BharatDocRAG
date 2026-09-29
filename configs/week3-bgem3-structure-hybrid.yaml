@@ -1,0 +1,23 @@
+# Week 3 default arm: structure chunking + BGE-M3 + hybrid retrieval.
+# Every other week-3 config varies exactly one axis against this one,
+# except the factorial arms which vary chunker and embedding together.
+
+name: w3-bgem3-structure-hybrid
+languages: [hi, mr, ta, gu]
+source_type: clean_text
+
+chunking:
+  strategy: structure
+  size_tokens: 256
+  overlap_tokens: 32
+
+embedding:
+  model: BAAI/bge-m3
+  batch_size: 16
+
+retrieval:
+  mode: hybrid
+  top_k: 10
+  rrf_k: 60
+
+seed: 42
