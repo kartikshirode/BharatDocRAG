@@ -6,9 +6,11 @@ sets behind:
     artifacts/index/<index_key>/       cached, shared across runs
     artifacts/runs/<name>-<confhash>/  traces.jsonl, metrics.json, config.json
 
-Week 2 covers dense retrieval only. Hybrid mode, rerankers and
-generators are declared in the config format already, but asking for
-them here fails loudly instead of being silently skipped.
+Dense and hybrid retrieval both work as of week 3. Hybrid builds a BM25
+index in memory over the same chunks the dense index holds and fuses
+the two rankings with RRF. Rerankers and generators are declared in the
+config format already, but asking for them here fails loudly instead of
+being silently skipped.
 """
 
 from __future__ import annotations
@@ -23,6 +25,7 @@ from indicrag_bench.embedding import get_embedder
 from indicrag_bench.evaluate import build_qrels, evaluate_traces
 from indicrag_bench.index import build_or_load_index
 from indicrag_bench.retrieval import run_queries
+from indicrag_bench.sparse import SparseIndex
 
 
 def run_experiment(
@@ -32,10 +35,6 @@ def run_experiment(
     artifacts_root: str | Path = "artifacts",
     force: bool = False,
 ) -> dict:
-    if cfg.retrieval.mode != "dense":
-        raise NotImplementedError(
-            f"retrieval mode {cfg.retrieval.mode!r} lands in week 3; week 2 is dense-only"
-        )
     if cfg.reranker is not None or cfg.generator is not None:
         raise NotImplementedError(
             "reranker and generator stages land in week 5; drop those config blocks"
@@ -55,8 +54,15 @@ def run_experiment(
 
     embedder = get_embedder(cfg.embedding.model)
     dense = build_or_load_index(cfg, documents, embedder, artifacts_root, force)
+    sparse = SparseIndex(dense.chunks) if cfg.retrieval.mode == "hybrid" else None
     traces = run_queries(
-        examples, embedder, dense, cfg.retrieval.top_k, cfg.embedding.batch_size
+        examples,
+        embedder,
+        dense,
+        cfg.retrieval.top_k,
+        cfg.embedding.batch_size,
+        sparse=sparse,
+        rrf_k=cfg.retrieval.rrf_k,
     )
 
     documents_by_id = {d.doc_id: d for d in documents}

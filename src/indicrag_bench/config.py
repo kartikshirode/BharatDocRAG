@@ -47,6 +47,17 @@ class RetrievalConfig(BaseModel):
 
     mode: Literal["dense", "hybrid"]
     top_k: int = 10
+    # RRF constant for hybrid fusion; ignored in dense mode. 60 is the
+    # standard value from the original RRF paper.
+    rrf_k: int = 60
+
+    @model_validator(mode="after")
+    def sane_values(self) -> "RetrievalConfig":
+        if self.top_k < 1:
+            raise ValueError("top_k must be at least 1")
+        if self.rrf_k < 1:
+            raise ValueError("rrf_k must be at least 1")
+        return self
 
 
 class RerankerConfig(BaseModel):
