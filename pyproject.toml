@@ -16,6 +16,10 @@ dependencies = [
     "numpy>=1.26",
     "faiss-cpu>=1.8",
     "pytrec-eval-terrier>=0.5.8",
+    # Hybrid retrieval (week 3). indic-nlp-library drags in sphinx and
+    # pandas; heavier than it should be, but the tokenizer is the point.
+    "bm25s>=0.2",
+    "indic-nlp-library>=0.92",
 ]
 
 [project.optional-dependencies]
