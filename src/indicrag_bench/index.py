@@ -125,7 +125,9 @@ def build_or_load_index(
             return loaded
 
     chunks = [c for d in docs for c in chunk_document(d, cfg.chunking)]
-    vectors = embedder.encode([c.text for c in chunks], batch_size=cfg.embedding.batch_size)
+    vectors = embedder.encode(
+        [c.text for c in chunks], batch_size=cfg.embedding.batch_size, kind="passage"
+    )
     index = faiss.IndexFlatIP(int(vectors.shape[1]))
     index.add(vectors)
 
